@@ -1,5 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
+import PhotoSlot from "../components/PhotoSlot.jsx";
 import { getRecipeBySlug } from "../data/recipesRepository.js";
+import { getRecipePhoto } from "../data/photosRepository.js";
 import { useDocumentTitle } from "../hooks/useDocumentTitle.js";
 import "./Detail.css";
 
@@ -27,6 +29,9 @@ function RecipeDetail() {
       </section>
 
       <section className="section container detail__body">
+        <div className="detail__photo">
+          <PhotoSlot photo={getRecipePhoto(slug)} variant="banner" />
+        </div>
         <p className="detail__meta">
           <span>{time}</span>
         </p>

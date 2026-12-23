@@ -1,6 +1,19 @@
+.about__photo {
+  display: grid;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+}
+
 .about__body {
-  max-width: 680px;
+  max-width: 40rem;
   font-size: 1.08rem;
-  color: var(--color-charcoal);
-  padding-block: 0 var(--space-lg);
+  color: var(--color-text);
+}
+
+@media (min-width: 860px) {
+  .about__photo {
+    grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-xl);
+  }
 }

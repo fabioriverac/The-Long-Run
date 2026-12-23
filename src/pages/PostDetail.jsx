@@ -1,5 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
+import PhotoSlot from "../components/PhotoSlot.jsx";
 import { getPostBySlug } from "../data/postsRepository.js";
+import { getPostPhoto } from "../data/photosRepository.js";
 import { useDocumentTitle } from "../hooks/useDocumentTitle.js";
 import { formatDate } from "../utils/formatDate.js";
 import "./Detail.css";
@@ -28,6 +30,9 @@ function PostDetail() {
       </section>
 
       <section className="section container detail__body">
+        <div className="detail__photo">
+          <PhotoSlot photo={getPostPhoto(slug)} variant="banner" />
+        </div>
         <p className="detail__meta">
           <span>{formatDate(date, { month: "long", day: "numeric", year: "numeric" })}</span>
           <span>{readTime}</span>

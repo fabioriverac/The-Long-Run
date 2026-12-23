@@ -1,15 +1,15 @@
 # The Long Run
 
-A personal lifestyle website built around three pillars: **fitness** (sub-3
-marathon training), **cooking** (recipes and food discoveries), and
-**personal growth** (habits and mindset).
+A personal lifestyle website built around a sub-3 Berlin 2027 marathon,
+cooking, writing, and the rest of life around those miles.
 
 ## Stack
 
 - [React 19](https://react.dev/) + [React Router](https://reactrouter.com/)
 - [Vite](https://vite.dev/) for dev/build tooling
 - Plain CSS with a shared design-token layer (`src/index.css`) — no CSS
-  framework
+  framework. Public pages use a bright Alpine palette: white, glacier,
+  sky blue, meadow green, and granite.
 - [Recharts](https://recharts.org/) for dashboard charts
 - Deployed to [Vercel](https://vercel.com/)
 
@@ -21,6 +21,7 @@ src/
     dashboards/          Fitness dashboard panels (Running page)
   pages/                 One file per route (Home, Running, Cooking, Blog, About)
   data/                  Repository modules + build-time content
+    photos.js             Photo slots — the one place to drop in pictures
     garmin/               Synced Garmin JSON (runs.json, runs-latest.json,
                              runs-archive.json, training-status.json)
   lib/                   Chart theme
@@ -50,6 +51,16 @@ npm test          # vitest — scripts/lib/* and src/utils/* pure-function cover
 
 Requires Node matching the `engines` field in `package.json` (currently
 `^20.19.0 || >=22.12.0`, the same floor Vite itself requires).
+
+## Photo slots
+
+Public pages leave clear slots for Fabio's own pictures. Configure every
+slot in `src/data/photos.js`. Put image files in `public/photos/`, then set
+`src` to a path such as `"/photos/home-hero.jpg"` and write a short `alt`.
+Leave `src` empty to keep the bright placeholder. Do not use stock scenery.
+
+Page slots: `homeHero`, `running`, `cooking`, `blog`, `about`.
+Card slots: `recipes[slug]` and `posts[slug]`.
 
 ## The fitness dashboard (`/running`)
 

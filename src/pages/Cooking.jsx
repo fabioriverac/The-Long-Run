@@ -1,6 +1,8 @@
 import RecipeCard from "../components/RecipeCard.jsx";
+import PhotoSlot from "../components/PhotoSlot.jsx";
 import { useDocumentTitle } from "../hooks/useDocumentTitle.js";
 import { getAllRecipes } from "../data/recipesRepository.js";
+import { getPhoto } from "../data/photosRepository.js";
 
 function Cooking() {
   useDocumentTitle("Cooking");
@@ -15,6 +17,10 @@ function Cooking() {
           training week, and dishes discovered along the way — restaurants,
           other people's kitchens, and the occasional happy accident.
         </p>
+      </section>
+
+      <section className="container page-banner">
+        <PhotoSlot photo={getPhoto("cooking")} variant="banner" />
       </section>
 
       <section className="section container">

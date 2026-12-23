@@ -16,10 +16,6 @@ function Navbar() {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef(null);
 
-  // Close on Escape and return focus to the toggle button, matching the
-  // standard disclosure-menu keyboard pattern — without this, a keyboard
-  // user who opens the mobile menu has no way to dismiss it but tabbing
-  // through every link first.
   useEffect(() => {
     if (!open) return;
 
@@ -38,7 +34,7 @@ function Navbar() {
     <header className="navbar">
       <div className="container navbar__inner">
         <NavLink to="/" className="navbar__brand" onClick={() => setOpen(false)}>
-          The Long Run
+          <img src="/the-long-run-logo.svg" alt="The Long Run" />
         </NavLink>
 
         <button
