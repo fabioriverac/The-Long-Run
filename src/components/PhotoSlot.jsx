@@ -21,7 +21,11 @@ function PhotoSlot({ photo, variant = "card", className = "" }) {
   if (filled) {
     return (
       <figure className={classes}>
-        <img src={photo.src} alt={photo.alt || label} />
+        <img
+          src={photo.src}
+          alt={photo.alt || label}
+          style={photo.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
+        />
         {photo.caption ? <figcaption>{photo.caption}</figcaption> : null}
       </figure>
     );

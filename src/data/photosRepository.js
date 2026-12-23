@@ -1,6 +1,6 @@
 import photos from "./photos.js";
 
-const FALLBACK = { src: "", alt: "", label: "Photo" };
+const FALLBACK = { src: "", alt: "", label: "Photo", objectPosition: "" };
 
 function normalize(photo, fallbackLabel) {
   if (!photo) {
@@ -11,6 +11,7 @@ function normalize(photo, fallbackLabel) {
     alt: photo.alt || "",
     label: photo.label || fallbackLabel,
     caption: photo.caption || "",
+    objectPosition: photo.objectPosition || "",
   };
 }
 

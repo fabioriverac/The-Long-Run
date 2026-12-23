@@ -57,7 +57,9 @@ Requires Node matching the `engines` field in `package.json` (currently
 Public pages leave clear slots for Fabio's own pictures. Configure every
 slot in `src/data/photos.js`. Put image files in `public/photos/`, then set
 `src` to a path such as `"/photos/home-hero.jpg"` and write a short `alt`.
-Leave `src` empty to keep the bright placeholder. Do not use stock scenery.
+Optional `objectPosition` (for example `"78% 58%"`) keeps a person in frame
+if a slot crops. Leave `src` empty to keep the bright placeholder. Do not
+use stock scenery.
 
 Page slots: `homeHero`, `running`, `cooking`, `blog`, `about`.
 Card slots: `recipes[slug]` and `posts[slug]`.
