@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { getPhoto, getPostPhoto, getRecipePhoto, hasPhoto } from "./photosRepository.js";
 
 describe("photosRepository", () => {
-  it("returns filled page slots for Fabio's selected photos", () => {
+  it("returns empty page slots so the UI can show a placeholder", () => {
     const hero = getPhoto("homeHero");
-    expect(hero.src).toBe("/photos/home-hero.jpg");
-    expect(hero.alt).toMatch(/mountain ridge/i);
-    expect(hasPhoto(hero)).toBe(true);
+    expect(hero.src).toBe("");
+    expect(hero.label).toBe("Home hero");
+    expect(hasPhoto(hero)).toBe(false);
   });
 
   it("leaves cooking and recipe slots empty for placeholders", () => {
@@ -19,9 +19,7 @@ describe("photosRepository", () => {
   });
 
   it("looks up post slots by slug", () => {
-    expect(getPostPhoto("twelve-weeks-of-consistency").src).toBe(
-      "/photos/post-twelve-weeks.jpg",
-    );
+    expect(getPostPhoto("twelve-weeks-of-consistency").src).toBe("");
   });
 
   it("falls back cleanly for an unknown slot", () => {

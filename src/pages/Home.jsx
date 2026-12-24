@@ -5,17 +5,17 @@ import PillarsGrid from "../components/PillarsGrid.jsx";
 import RunCard from "../components/RunCard.jsx";
 import RecipeCard from "../components/RecipeCard.jsx";
 import FeaturedPost from "../components/FeaturedPost.jsx";
+import EditableText from "../edit/EditableText.jsx";
+import { useSiteContent } from "../edit/siteContentContext.js";
 import { useDocumentTitle } from "../hooks/useDocumentTitle.js";
 import { getLatestRuns } from "../data/latestRunsRepository.js";
-import { getAllRecipes } from "../data/recipesRepository.js";
-import { getAllPosts } from "../data/postsRepository.js";
-import values from "../data/values.js";
 
 function Home() {
   useDocumentTitle();
+  const { content } = useSiteContent();
   const latestRuns = getLatestRuns(3);
-  const latestRecipes = getAllRecipes().slice(0, 3);
-  const latestPost = getAllPosts()[0];
+  const latestRecipes = content.recipes.slice(0, 3);
+  const latestPost = content.posts[0];
 
   return (
     <>
@@ -23,12 +23,12 @@ function Home() {
 
       <section className="section section--glacier">
         <div className="container">
-          <SectionHeader eyebrow="What holds the work" title="Five values" />
+          <SectionHeader eyebrowPath="home.valuesEyebrow" titlePath="home.valuesTitle" />
           <div className="values-grid">
-            {values.map((value) => (
+            {content.values.map((value, index) => (
               <article className="value-card" key={value.id}>
-                <h3>{value.title}</h3>
-                <p>{value.description}</p>
+                <EditableText path={`values.${index}.title`} as="h3" />
+                <EditableText path={`values.${index}.description`} as="p" multiline />
               </article>
             ))}
           </div>
@@ -36,19 +36,16 @@ function Home() {
       </section>
 
       <section className="section container">
-        <SectionHeader
-          eyebrow="The hub"
-          title="Running, cooking, writing, and the rest"
-        />
+        <SectionHeader eyebrowPath="home.hubEyebrow" titlePath="home.hubTitle" />
         <PillarsGrid />
       </section>
 
       <section className="section container">
         <SectionHeader
-          eyebrow="Training log"
-          title="Latest runs"
+          eyebrowPath="home.runsEyebrow"
+          titlePath="home.runsTitle"
           linkTo="/running"
-          linkLabel="See all runs"
+          linkPath="home.runsLink"
         />
         <div className="card-grid">
           {latestRuns.map((run) => (
@@ -60,14 +57,14 @@ function Home() {
       <section className="section section--glacier">
         <div className="container">
           <SectionHeader
-            eyebrow="From the kitchen"
-            title="Latest recipes"
+            eyebrowPath="home.recipesEyebrow"
+            titlePath="home.recipesTitle"
             linkTo="/cooking"
-            linkLabel="See all recipes"
+            linkPath="home.recipesLink"
           />
           <div className="card-grid">
-            {latestRecipes.map((recipe) => (
-              <RecipeCard recipe={recipe} key={recipe.id} />
+            {latestRecipes.map((recipe, index) => (
+              <RecipeCard recipe={recipe} index={index} key={recipe.id} />
             ))}
           </div>
         </div>
@@ -75,22 +72,19 @@ function Home() {
 
       <section className="section container">
         <SectionHeader
-          eyebrow="From the blog"
-          title="Latest post"
+          eyebrowPath="home.blogEyebrow"
+          titlePath="home.blogTitle"
           linkTo="/blog"
-          linkLabel="See all posts"
+          linkPath="home.blogLink"
         />
-        <FeaturedPost post={latestPost} />
+        <FeaturedPost post={latestPost} index={0} />
       </section>
 
       <section className="section container">
-        <SectionHeader eyebrow="About" title="A whole-life record" />
-        <p className="page-header__lede">
-          The Long Run is a public notebook for the Berlin 2027 build and
-          everything that makes that build possible.
-        </p>
+        <SectionHeader eyebrowPath="home.aboutEyebrow" titlePath="home.aboutTitle" />
+        <EditableText path="home.aboutBody" as="p" className="page-header__lede" multiline />
         <Link to="/about" className="btn btn-outline">
-          Read the about page
+          <EditableText path="home.aboutCta" />
         </Link>
       </section>
     </>

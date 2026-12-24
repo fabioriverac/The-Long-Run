@@ -48,15 +48,11 @@
 
 .photo-slot--hero {
   min-height: 13.5rem;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 5 / 4;
 }
 
 .photo-slot--banner {
   min-height: 10.5rem;
-  aspect-ratio: 4 / 3;
-}
-
-.photo-slot--banner.photo-slot--empty {
   aspect-ratio: 16 / 10;
 }
 
@@ -68,8 +64,8 @@
 }
 
 .photo-slot--portrait {
-  min-height: 18rem;
-  aspect-ratio: 3 / 4;
+  min-height: 16rem;
+  aspect-ratio: 4 / 5;
 }
 
 .photo-slot--filled {
@@ -78,22 +74,17 @@
 
 @media (min-width: 800px) {
   .photo-slot--hero {
-    min-height: 22rem;
-    aspect-ratio: 4 / 3;
+    min-height: 26rem;
+    aspect-ratio: 4 / 5;
   }
 
   .photo-slot--banner {
-    min-height: 16rem;
-    aspect-ratio: 4 / 3;
-  }
-
-  .photo-slot--banner.photo-slot--empty {
     min-height: 14rem;
     aspect-ratio: 21 / 9;
   }
 
   .photo-slot--portrait {
-    min-height: 24rem;
+    min-height: 22rem;
     aspect-ratio: 3 / 4;
   }
 }

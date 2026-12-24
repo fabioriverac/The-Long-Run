@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import EditableText from "../edit/EditableText.jsx";
 import PhotoSlot from "./PhotoSlot.jsx";
 import "./Card.css";
 
@@ -6,25 +7,19 @@ import "./Card.css";
  * Shared presentational card behind RunCard, RecipeCard, and PostCard (the
  * compact grid layout every list page uses) and FeaturedPost (a larger
  * "featured" variant Home uses to spotlight the latest post).
- *
- * @param {string} [to] - detail-page path; makes the whole card a link.
- * @param {string} [tag]
- * @param {"meadow"|"sky"} [tagVariant]
- * @param {string} title
- * @param {Array<import("react").ReactNode>} [meta]
- * @param {string} [excerpt]
- * @param {string} [linkLabel]
- * @param {boolean} [featured]
- * @param {{src: string, alt?: string, label?: string}} [photo]
  */
 function Card({
   to,
   tag,
+  tagPath,
   tagVariant = "meadow",
   title,
+  titlePath,
   meta = [],
   excerpt,
+  excerptPath,
   linkLabel,
+  linkPath,
   featured = false,
   photo,
 }) {
@@ -40,19 +35,45 @@ function Card({
     <PhotoSlot photo={photo} variant={featured ? "banner" : "card"} />
   ) : null;
 
+  const titleNode = titlePath ? (
+    <EditableText
+      path={titlePath}
+      as="h3"
+      className={featured ? "card__title card__title--featured" : "card__title"}
+      multiline
+    />
+  ) : (
+    <h3 className={featured ? "card__title card__title--featured" : "card__title"}>{title}</h3>
+  );
+
+  const excerptNode = excerptPath ? (
+    <EditableText
+      path={excerptPath}
+      as="p"
+      className={featured ? "card__excerpt card__excerpt--featured" : "card__excerpt"}
+      multiline
+    />
+  ) : excerpt ? (
+    <p className={featured ? "card__excerpt card__excerpt--featured" : "card__excerpt"}>{excerpt}</p>
+  ) : null;
+
   if (featured) {
     return (
       <article className="card card--featured">
         {photoBlock}
         <div className="card__body">
-          {tag && <span className="eyebrow">{tag}</span>}
-          <h3 className="card__title card__title--featured">{title}</h3>
-          {excerpt && <p className="card__excerpt card__excerpt--featured">{excerpt}</p>}
+          {tagPath ? (
+            <EditableText path={tagPath} as="span" className="eyebrow" />
+          ) : (
+            tag && <span className="eyebrow">{tag}</span>
+          )}
+          {titleNode}
+          {excerptNode}
           <div className="card__footer">
             {metaRow}
             {to && (
               <Link to={to} className="link-more">
-                {linkLabel}
+                {linkPath ? <EditableText path={linkPath} /> : linkLabel}
               </Link>
             )}
           </div>
@@ -65,12 +86,20 @@ function Card({
     <>
       {photoBlock}
       <div className="card__body">
-        {tag && (
-          <span className={`card__tag ${tagVariant === "sky" ? "card__tag--sky" : ""}`}>{tag}</span>
+        {tagPath ? (
+          <EditableText
+            path={tagPath}
+            as="span"
+            className={`card__tag ${tagVariant === "sky" ? "card__tag--sky" : ""}`}
+          />
+        ) : (
+          tag && (
+            <span className={`card__tag ${tagVariant === "sky" ? "card__tag--sky" : ""}`}>{tag}</span>
+          )
         )}
-        <h3 className="card__title">{title}</h3>
+        {titleNode}
         {metaRow}
-        {excerpt && <p className="card__excerpt">{excerpt}</p>}
+        {excerptNode}
       </div>
     </>
   );

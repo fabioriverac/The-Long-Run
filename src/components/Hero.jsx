@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import PhotoSlot from "./PhotoSlot.jsx";
+import EditableText from "../edit/EditableText.jsx";
 import { getPhoto } from "../data/photosRepository.js";
 import "./Hero.css";
 
@@ -8,19 +9,15 @@ function Hero() {
     <section className="hero">
       <div className="container hero__inner">
         <div className="hero__copy">
-          <span className="eyebrow">Berlin Marathon · 2027</span>
-          <h1 className="hero__title">Sub-3, one open week at a time.</h1>
-          <p className="hero__subtitle">
-            I'm building toward a sub-3 hour marathon in Berlin. This is the
-            long run around that: the miles, the meals, and the life that
-            holds them.
-          </p>
+          <EditableText path="home.heroEyebrow" as="span" className="eyebrow" />
+          <EditableText path="home.heroTitle" as="h1" className="hero__title" multiline />
+          <EditableText path="home.heroSubtitle" as="p" className="hero__subtitle" multiline />
           <div className="hero__actions">
             <Link to="/running" className="btn btn-primary">
-              Follow the training
+              <EditableText path="home.heroPrimaryCta" />
             </Link>
             <Link to="/about" className="btn btn-outline">
-              About this project
+              <EditableText path="home.heroSecondaryCta" />
             </Link>
           </div>
         </div>

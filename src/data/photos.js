@@ -20,31 +20,11 @@
 const empty = (label) => ({ src: "", alt: "", label });
 
 const photos = {
-  homeHero: {
-    src: "/photos/home-hero.jpg",
-    alt: "Fabio standing with arms open on a sunlit mountain ridge above a wide valley",
-    label: "Home hero",
-    objectPosition: "78% 58%",
-  },
-  running: {
-    src: "/photos/running.jpg",
-    alt: "A person standing on a dark volcanic lake shoreline with Ometepe volcano behind",
-    label: "Running",
-    objectPosition: "50% 48%",
-  },
+  homeHero: empty("Home hero"),
+  running: empty("Running"),
   cooking: empty("Cooking"),
-  blog: {
-    src: "/photos/blog.jpg",
-    alt: "Ometepe volcano above the lake and shoreline under a bright sky",
-    label: "Blog",
-    objectPosition: "50% 42%",
-  },
-  about: {
-    src: "/photos/about.jpg",
-    alt: "Fabio from behind in a blue cap and Hard work beats talent shirt, looking over a valley",
-    label: "About",
-    objectPosition: "28% 38%",
-  },
+  blog: empty("Blog"),
+  about: empty("About"),
 
   recipes: {
     "brown-butter-miso-pasta": empty("Brown butter miso pasta"),
@@ -53,24 +33,9 @@ const photos = {
   },
 
   posts: {
-    "twelve-weeks-of-consistency": {
-      src: "/photos/post-twelve-weeks.jpg",
-      alt: "A hiker descending a grassy ridge into a green valley",
-      label: "Twelve weeks of consistency",
-      objectPosition: "32% 72%",
-    },
-    "the-4am-alarm-isnt-the-hard-part": {
-      src: "/photos/post-4am-alarm.jpg",
-      alt: "Wide sunlit valley panorama from a mountain ridge, with two hikers at the edge",
-      label: "The 4am alarm",
-      objectPosition: "55% 62%",
-    },
-    "cooking-the-night-before-long-runs": {
-      src: "/photos/post-night-before.jpg",
-      alt: "Two people walking a dark shoreline toward a volcano under an open sky",
-      label: "Cooking the night before long runs",
-      objectPosition: "50% 42%",
-    },
+    "twelve-weeks-of-consistency": empty("Twelve weeks of consistency"),
+    "the-4am-alarm-isnt-the-hard-part": empty("The 4am alarm"),
+    "cooking-the-night-before-long-runs": empty("Cooking the night before long runs"),
   },
 };
 

@@ -1,0 +1,209 @@
+{
+  "site": {
+    "name": "The Long Run",
+    "tagline": "Berlin 2027, and the life around the miles.",
+    "footerNote": "Built one honest week at a time."
+  },
+  "home": {
+    "heroEyebrow": "Berlin Marathon · 2027",
+    "heroTitle": "Sub-3, one open week at a time.",
+    "heroSubtitle": "I'm building toward a sub-3 hour marathon in Berlin. This is the long run around that: the miles, the meals, and the life that holds them.",
+    "heroPrimaryCta": "Follow the training",
+    "heroSecondaryCta": "About this project",
+    "valuesEyebrow": "What holds the work",
+    "valuesTitle": "Five values",
+    "hubEyebrow": "The hub",
+    "hubTitle": "Running, cooking, writing, and the rest",
+    "runsEyebrow": "Training log",
+    "runsTitle": "Latest runs",
+    "runsLink": "See all runs",
+    "recipesEyebrow": "From the kitchen",
+    "recipesTitle": "Latest recipes",
+    "recipesLink": "See all recipes",
+    "blogEyebrow": "From the blog",
+    "blogTitle": "Latest post",
+    "blogLink": "See all posts",
+    "aboutEyebrow": "About",
+    "aboutTitle": "A whole-life record",
+    "aboutBody": "The Long Run is a public notebook for the Berlin 2027 build and everything that makes that build possible.",
+    "aboutCta": "Read the about page"
+  },
+  "running": {
+    "eyebrow": "Berlin 2027",
+    "title": "Chasing sub-3",
+    "lede": "A training log for the long build toward a sub-3 hour marathon in Berlin — the workouts that worked, the ones that didn't, and everything in between. Numbers below sync from Garmin.",
+    "logEyebrow": "Training log",
+    "logTitle": "Recent runs"
+  },
+  "cooking": {
+    "eyebrow": "Cooking",
+    "title": "Food worth making again",
+    "lede": "Weeknight staples, meal-prep workhorses that survive a heavy training week, and dishes discovered along the way — restaurants, other people's kitchens, and the occasional happy accident."
+  },
+  "blog": {
+    "eyebrow": "Blog",
+    "title": "Notes from the long run",
+    "lede": "Notes on the systems, routines, and small decisions that make the training and the cooking — and everything else — possible."
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "The Long Run",
+    "lede": "This is a personal record of building a life around the Berlin 2027 marathon, the food that supports the training, and the habits that quietly decide everything else.",
+    "body": [
+      "The Long Run started as a training log and grew into something wider. Chasing a sub-3 hour marathon takes more than mileage — it takes sleep, food, and a mind that doesn't quit on a bad day. So this site holds all of it: the runs, the recipes, and the notes on staying consistent when nothing about it feels dramatic.",
+      "There's no single finish line here. Just a long run, told in public, one week at a time."
+    ],
+    "valuesEyebrow": "What I come back to",
+    "valuesTitle": "Values",
+    "hubEyebrow": "The hub",
+    "hubTitle": "What this site covers"
+  },
+  "values": [
+    {
+      "id": "curiosity",
+      "title": "Curiosity",
+      "description": "Ask the next honest question, on the road and in the kitchen."
+    },
+    {
+      "id": "joy",
+      "title": "Joy",
+      "description": "Keep the work light enough that the miles still feel like living."
+    },
+    {
+      "id": "community",
+      "title": "Community",
+      "description": "Training, cooking, and growing are better when they are shared."
+    },
+    {
+      "id": "growth",
+      "title": "Growth",
+      "description": "A long build is made of ordinary weeks stacked with care."
+    },
+    {
+      "id": "purpose",
+      "title": "Purpose",
+      "description": "Berlin 2027 is the marker. The life around it is the point."
+    }
+  ],
+  "pillars": [
+    {
+      "id": "running",
+      "label": "Running",
+      "title": "Sub-3 in Berlin, 2027",
+      "description": "The training log for a sub-3 hour marathon: the weeks that held, the ones that bent, and the Garmin numbers underneath.",
+      "cta": "Open the training log"
+    },
+    {
+      "id": "cooking",
+      "label": "Cooking",
+      "title": "Food worth making again",
+      "description": "Recipes that survive a heavy training week, plus dishes found in other people's kitchens.",
+      "cta": "Browse recipes"
+    },
+    {
+      "id": "blog",
+      "label": "Blog",
+      "title": "Notes from the long run",
+      "description": "Habits, rituals, and the small decisions that keep the rest of life moving.",
+      "cta": "Read the blog"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "title": "The whole life around the race",
+      "description": "Why this site exists, what it covers, and the values underneath the miles and meals.",
+      "cta": "About this project"
+    }
+  ],
+  "posts": [
+    {
+      "id": "post-01",
+      "slug": "twelve-weeks-of-consistency",
+      "title": "What twelve weeks of consistency actually looks like",
+      "category": "Personal growth",
+      "date": "2026-08-08",
+      "readTime": "6 min read",
+      "excerpt": "Not a single perfect week. Just a lot of decent ones stacked on top of each other, and one rule I stopped negotiating with myself about.",
+      "body": [
+        "Twelve weeks ago I wrote down a training plan and told myself I'd follow it exactly. I did not follow it exactly. I missed a long run for a work trip, cut a tempo short because my legs were dead from a bad night's sleep, and swapped an easy day for a rest day more than once because \"easy\" and \"actually possible today\" weren't the same thing.",
+        "What I did do — the only thing, looking back, that actually mattered — was stop negotiating about whether I'd show up at all. The plan could bend. The distance, the pace, the day of the week, all of that flexed constantly. Whether I ran, in some form, on the days I said I would: that stopped being a discussion I had with myself.",
+        "That's a small distinction that took most of the twelve weeks to actually believe. Before, a missed \"perfect\" version of a workout felt like a failure that gave me permission to skip the next one too — one bad day quietly becoming two, then a week. Once showing up was no longer up for debate, a bad day just became a bad day. It didn't get to vote on tomorrow.",
+        "So no, there wasn't a single perfect week in here. There was a lot of decent ones, some rough ones, and one rule that didn't move. That turned out to be the entire program."
+      ]
+    },
+    {
+      "id": "post-02",
+      "slug": "the-4am-alarm-isnt-the-hard-part",
+      "title": "The 4am alarm isn't the hard part",
+      "category": "Habits",
+      "date": "2026-08-01",
+      "readTime": "4 min read",
+      "excerpt": "Everyone asks how I get up early to run. The real answer has nothing to do with willpower and everything to do with the night before.",
+      "body": [
+        "The question I get most is some version of \"how do you actually get up at 4am to run.\" People are usually looking for a willpower trick, a mindset thing, something to say to yourself in the dark. I don't have one. By the time the alarm goes off, the decision was already made — the night before, not that morning.",
+        "What I actually do: kit laid out by the door, shoes right next to it, watch charging where I'll see it, coffee prepped to just add water. None of that is about the run. It's about removing every single decision from 4am me, who is, without exception, a worse decision-maker than 9pm me.",
+        "The alarm still goes off and it's still dark and it still feels bad for about ninety seconds. But there's no moment where I'm standing in a dark kitchen trying to find my other shoe or figure out if I have a clean shirt, which is the actual moment most early runs die — not lack of willpower, just enough friction to make the couch win.",
+        "So the honest answer is boring: the run gets decided at 9pm, laid out on the floor, and 4am me just has to walk downstairs and put on what's already there."
+      ]
+    },
+    {
+      "id": "post-03",
+      "slug": "cooking-the-night-before-long-runs",
+      "title": "Why I started cooking the night before long runs",
+      "category": "Fitness",
+      "date": "2026-07-24",
+      "readTime": "5 min read",
+      "excerpt": "A small ritual that turned race-week anxiety into something closer to anticipation.",
+      "body": [
+        "For a while, the night before a long run looked like standing in front of the fridge at 8pm, not hungry enough to commit to a real meal, not calm enough to skip one, eating something forgettable standing at the counter. It did the job carb-wise. It did nothing for the part of my brain that was already anxious about the next morning.",
+        "What changed it was almost an accident — I started actually cooking the night-before meal instead of assembling it. Nothing complicated, usually a simple pasta or rice bowl, but cooked properly: a cutting board out, something simmering, twenty minutes where my hands were busy and the run was tomorrow's problem instead of tonight's.",
+        "It turns out the anxious pre-long-run energy needed somewhere to go, and chopping an onion turned out to be a perfectly good place for it. The meal itself barely matters. What matters is that for twenty minutes the night before something hard, I'm doing something small and doable with my hands.",
+        "Race morning still has nerves. But the night before stopped being something to get through and started being a ritual I look forward to — which, it turns out, was the actual thing standing between anxiety and anticipation the whole time."
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe-01",
+      "slug": "brown-butter-miso-pasta",
+      "title": "Brown butter miso pasta",
+      "category": "Weeknight",
+      "time": "25 min",
+      "excerpt": "Nutty brown butter, a spoon of white miso, and a fistful of parmesan turn pantry staples into something worth cooking twice.",
+      "body": [
+        "This started as a use-up-what's-in-the-fridge dinner on a night I didn't have the energy to think, and it's been in weekly rotation ever since. It comes together in the time it takes pasta water to boil and reduce, which on a training week is most of the appeal.",
+        "Melt a generous knob of butter in a pan over medium heat and just let it sit — don't stir it constantly, let the milk solids toast until the butter smells nutty and turns the color of light caramel. Pull it off the heat a shade before you think it's ready; it keeps cooking in the residual heat and burns fast once it turns.",
+        "Whisk in a spoon of white miso off the heat until it dissolves into the butter, then loosen the whole thing with a ladle of starchy pasta water until it turns glossy. Toss with the pasta, a fistful of grated parmesan, and a crack of black pepper.",
+        "It's rich enough that half the usual portion feels like plenty, which is exactly what I want the night before an easy run rather than a long one."
+      ]
+    },
+    {
+      "id": "recipe-02",
+      "slug": "sheet-pan-harissa-chicken-squash",
+      "title": "Sheet-pan harissa chicken & squash",
+      "category": "Meal prep",
+      "time": "45 min",
+      "excerpt": "One pan, minimal cleanup, and it reheats better on day three than day one — my go-to for a big training week.",
+      "body": [
+        "Meal prep that actually survives four days in the fridge without turning sad is harder to find than it should be. This is the one recipe I trust to still taste like something on day three, which matters more than day-one flavor when you're cooking for a week of double sessions, not a dinner party.",
+        "Toss chicken thighs and cubed squash with olive oil, a couple tablespoons of harissa paste, and a pinch of salt, then spread them across one sheet pan — crowding the pan is the one thing that ruins this, so use two pans if you have to. Roast hot, 425°F, until the chicken skin crisps and the squash caramelizes at the edges, about 35 minutes.",
+        "The harissa mellows and deepens over a few days in the fridge instead of fading, which is the actual trick here — most sheet-pan dinners taste like a rerun by Wednesday, this one tastes like it's still improving.",
+        "I portion it straight into containers while it's still on the pan, still hot, before I can talk myself into eating the whole thing standing at the counter."
+      ]
+    },
+    {
+      "id": "recipe-03",
+      "slug": "charred-corn-black-bean-salad",
+      "title": "Charred corn & black bean salad",
+      "category": "Discovery",
+      "time": "20 min",
+      "excerpt": "Found this at a taqueria in Oaxaca and have been chasing the smoky-lime flavor at home ever since.",
+      "body": [
+        "I had a version of this standing at a taqueria counter in Oaxaca, eaten out of a paper cup with a plastic spoon, and spent the next two months trying to get the char-and-lime balance right at home. This is the closest I've landed, though I don't think a home stove ever quite matches a comal that's been seasoned for twenty years.",
+        "The move is charring the corn properly — a hot dry skillet or a grill pan, kernels cut straight off the cob, left alone long enough to actually blacken in spots instead of just warming through. That char is most of the flavor; don't rush it.",
+        "Toss the charred corn with black beans, diced red onion, cotija if you can find it (feta works), a good squeeze of lime, and a spoon of the pickled jalapeño brine if you have a jar going. It wants to sit for ten minutes before you eat it, which is exactly long enough to char a second batch of corn because the first one never makes it to the bowl.",
+        "Good cold out of the fridge the next day, which is rare for anything with lime in it and part of why it's become a permanent fixture."
+      ]
+    }
+  ]
+}

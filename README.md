@@ -22,6 +22,7 @@ src/
   pages/                 One file per route (Home, Running, Cooking, Blog, About)
   data/                  Repository modules + build-time content
     photos.js             Photo slots — the one place to drop in pictures
+    siteContent.json      Editable public copy for Home, Running, Cooking, Blog, About
     garmin/               Synced Garmin JSON (runs.json, runs-latest.json,
                              runs-archive.json, training-status.json)
   lib/                   Chart theme
@@ -63,6 +64,27 @@ use stock scenery.
 
 Page slots: `homeHero`, `running`, `cooking`, `blog`, `about`.
 Card slots: `recipes[slug]` and `posts[slug]`.
+
+## Edit Mode (`/edit`)
+
+Fabio can rewrite public copy from his phone. Open `/edit`, sign in with
+the same passcode as Gym, then tap any outlined text. Drafts stay on the
+phone in `localStorage` until Save.
+
+Save posts to `/api/edit/save`. That route checks the same 30-day
+`gym_session` cookie as Gym, then commits `src/data/siteContent.json`
+through the GitHub Contents API.
+
+| Variable | Purpose |
+| --- | --- |
+| `GYM_ACCESS_KEY` | Same passcode as Gym |
+| `GYM_SESSION_SECRET` | Same session secret as Gym |
+| `GITHUB_TOKEN` | Server-only token that can write this repo |
+| `GITHUB_REPO` | Defaults to `fabioriverac/The-Long-Run` |
+| `GITHUB_BRANCH` | Defaults to `master` |
+
+If `GITHUB_TOKEN` is missing, Save keeps the draft on the phone and says
+so in plain English.
 
 ## The fitness dashboard (`/running`)
 
