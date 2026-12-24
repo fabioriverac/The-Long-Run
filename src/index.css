@@ -1,41 +1,39 @@
 /* ---------------------------------------------------------
    The Long Run — design tokens
-   Warm, earthy, editorial. Not a fitness app.
+   Open, bright, Alpine. White space, glacier panels, granite type.
 --------------------------------------------------------- */
 :root {
-  /* Earthy warm palette */
-  --color-cream: #faf5ee;
-  --color-paper: #fffdfa;
-  --color-sand: #efe3d3;
-  --color-clay: #c1683f;
-  --color-clay-dark: #a6552f;
-  --color-rust: #8f4a2e;
-  --color-olive: #6c7154;
-  --color-olive-dark: #52573f;
-  --color-charcoal: #2c2620;
-  --color-ink: #211c17;
-  --color-muted: #7a6f61;
-  --color-border: rgba(44, 38, 32, 0.1);
+  --color-white: #ffffff;
+  --color-glacier: #e8f4fc;
+  --color-sky: #4fa3e0;
+  --color-meadow: #5e9e4a;
+  --color-granite: #111111;
 
-  /* Type */
-  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+  --color-bg: var(--color-white);
+  --color-surface: var(--color-white);
+  --color-ink: var(--color-granite);
+  --color-text: var(--color-granite);
+  --color-muted: #4d5b66;
+  --color-border: rgba(17, 17, 17, 0.1);
+  --color-border-strong: rgba(17, 17, 17, 0.28);
+
+  --font-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype",
+    Palatino, serif;
+  --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
 
-  /* Rhythm */
   --space-xs: 0.5rem;
   --space-sm: 1rem;
-  --space-md: 1.75rem;
-  --space-lg: 3rem;
-  --space-xl: 5rem;
-  --space-2xl: 8rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.75rem;
+  --space-xl: 4.5rem;
+  --space-2xl: 6.5rem;
 
-  --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 28px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
 
-  --shadow-soft: 0 20px 40px -24px rgba(44, 38, 32, 0.25);
-  --max-width: 1160px;
+  --max-width: 1120px;
 
   color-scheme: light;
 }
@@ -50,11 +48,11 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-cream);
-  color: var(--color-charcoal);
+  background: var(--color-bg);
+  color: var(--color-text);
   font-family: var(--font-body);
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -64,15 +62,20 @@ h3,
 h4 {
   font-family: var(--font-display);
   color: var(--color-ink);
-  font-weight: 600;
-  line-height: 1.15;
+  font-weight: 500;
+  line-height: 1.12;
   margin: 0 0 var(--space-sm);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+}
+
+h3,
+h4 {
+  font-weight: 600;
 }
 
 p {
   margin: 0 0 var(--space-sm);
-  color: var(--color-charcoal);
+  color: var(--color-text);
 }
 
 a {
@@ -97,14 +100,10 @@ button {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--color-clay-dark);
+  outline: 2px solid var(--color-sky);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
-/* Visually hidden but reachable by screen readers/AT — used for section
-   headings that would be visually redundant next to the page's h1 but are
-   still needed to keep the heading hierarchy from skipping levels. */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -121,7 +120,7 @@ button:focus-visible {
   width: 100%;
   max-width: var(--max-width);
   margin-inline: auto;
-  padding-inline: var(--space-md);
+  padding-inline: 1.15rem;
 }
 
 .eyebrow {
@@ -129,57 +128,62 @@ button:focus-visible {
   align-items: center;
   gap: 0.5em;
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-clay-dark);
+  color: var(--color-granite);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 1.4rem;
+  height: 2px;
+  background: var(--color-sky);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5em;
-  padding: 0.75em 1.5em;
+  min-height: 2.75rem;
+  padding: 0.7em 1.25em;
   border-radius: 999px;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-primary {
-  /* clay (the base swatch) against paper text is only 3.89:1 — below the
-     4.5:1 WCAG AA floor for text. clay-dark is the button's *actual*
-     resting color; clay stays reserved for non-text uses (borders,
-     accents) where the lower bar for non-text contrast still applies. */
-  background: var(--color-clay-dark);
-  color: var(--color-paper);
+  background: var(--color-granite);
+  color: var(--color-white);
+  border-color: var(--color-granite);
 }
 
 .btn-primary:hover {
-  background: var(--color-rust);
+  background: #2a2a2a;
+  border-color: #2a2a2a;
 }
 
 .btn-outline {
-  background: transparent;
-  border-color: var(--color-border);
-  color: var(--color-charcoal);
+  background: var(--color-white);
+  border-color: var(--color-granite);
+  color: var(--color-granite);
 }
 
 .btn-outline:hover {
-  border-color: var(--color-clay);
-  color: var(--color-clay-dark);
+  background: var(--color-glacier);
 }
 
 .section {
-  padding-block: var(--space-xl);
+  padding-block: var(--space-lg);
+}
+
+.section--glacier {
+  background: var(--color-glacier);
 }
 
 .section-head {
@@ -187,20 +191,22 @@ button:focus-visible {
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-md);
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-md);
   flex-wrap: wrap;
 }
 
 .section-head h2 {
-  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
-  margin: 0.35rem 0 0;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 500;
+  margin: 0.4rem 0 0;
 }
 
 .link-more {
   font-weight: 600;
   font-size: 0.92rem;
-  color: var(--color-clay-dark);
+  color: var(--color-granite);
   white-space: nowrap;
+  border-bottom: 1px solid transparent;
 }
 
 .link-more::after {
@@ -210,49 +216,102 @@ button:focus-visible {
   transition: transform 0.15s ease;
 }
 
+.link-more:hover {
+  border-bottom-color: var(--color-sky);
+}
+
 .link-more:hover::after {
   transform: translateX(3px);
 }
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   gap: var(--space-md);
 }
 
-@media (max-width: 900px) {
-  .card-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 .page-header {
-  padding-top: var(--space-xl);
-  padding-bottom: var(--space-md);
-  max-width: 720px;
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  max-width: 42rem;
 }
 
 .page-header h1 {
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  margin-top: 0.5rem;
+  font-size: clamp(2.3rem, 8vw, 3.5rem);
+  font-weight: 500;
+  margin-top: 0.55rem;
 }
 
 .page-header__lede {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--color-muted);
+  max-width: 38rem;
 }
 
-@media (max-width: 640px) {
-  :root {
-    font-size: 16px;
+.page-banner {
+  margin-top: var(--space-md);
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.value-card {
+  padding: 1.1rem 1.15rem 1.2rem;
+  background: var(--color-white);
+  border-top: 3px solid var(--color-sky);
+}
+
+.value-card:nth-child(even) {
+  border-top-color: var(--color-meadow);
+}
+
+.value-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+
+.value-card p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 700px) {
+  body {
+    font-size: 17px;
   }
+
+  .container {
+    padding-inline: var(--space-md);
+  }
+
   .card-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
+
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .section {
-    padding-block: var(--space-lg);
+    padding-block: var(--space-xl);
   }
+
   .page-header {
-    padding-top: var(--space-lg);
+    padding-top: var(--space-xl);
+  }
+}
+
+@media (min-width: 980px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .values-grid {
+    grid-template-columns: repeat(5, 1fr);
   }
 }

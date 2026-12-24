@@ -1,15 +1,15 @@
 # The Long Run
 
-A personal lifestyle website built around three pillars: **fitness** (sub-3
-marathon training), **cooking** (recipes and food discoveries), and
-**personal growth** (habits and mindset).
+A personal lifestyle website built around a sub-3 Berlin 2027 marathon,
+cooking, writing, and the rest of life around those miles.
 
 ## Stack
 
 - [React 19](https://react.dev/) + [React Router](https://reactrouter.com/)
 - [Vite](https://vite.dev/) for dev/build tooling
 - Plain CSS with a shared design-token layer (`src/index.css`) — no CSS
-  framework
+  framework. Public pages use a bright Alpine palette: white, glacier,
+  sky blue, meadow green, and granite.
 - [Recharts](https://recharts.org/) for dashboard charts
 - Deployed to [Vercel](https://vercel.com/)
 
@@ -21,6 +21,8 @@ src/
     dashboards/          Fitness dashboard panels (Running page)
   pages/                 One file per route (Home, Running, Cooking, Blog, About)
   data/                  Repository modules + build-time content
+    photos.js             Photo slots — the one place to drop in pictures
+    siteContent.json      Editable public copy for Home, Running, Cooking, Blog, About
     garmin/               Synced Garmin JSON (runs.json, runs-latest.json,
                              runs-archive.json, training-status.json)
   lib/                   Chart theme
@@ -50,6 +52,39 @@ npm test          # vitest — scripts/lib/* and src/utils/* pure-function cover
 
 Requires Node matching the `engines` field in `package.json` (currently
 `^20.19.0 || >=22.12.0`, the same floor Vite itself requires).
+
+## Photo slots
+
+Public pages leave clear slots for Fabio's own pictures. Configure every
+slot in `src/data/photos.js`. Put image files in `public/photos/`, then set
+`src` to a path such as `"/photos/home-hero.jpg"` and write a short `alt`.
+Optional `objectPosition` (for example `"78% 58%"`) keeps a person in frame
+if a slot crops. Leave `src` empty to keep the bright placeholder. Do not
+use stock scenery.
+
+Page slots: `homeHero`, `running`, `cooking`, `blog`, `about`.
+Card slots: `recipes[slug]` and `posts[slug]`.
+
+## Edit Mode (`/edit`)
+
+Fabio can rewrite public copy from his phone. Open `/edit`, sign in with
+the same passcode as Gym, then tap any outlined text. Drafts stay on the
+phone in `localStorage` until Save.
+
+Save posts to `/api/edit/save`. That route checks the same 30-day
+`gym_session` cookie as Gym, then commits `src/data/siteContent.json`
+through the GitHub Contents API.
+
+| Variable | Purpose |
+| --- | --- |
+| `GYM_ACCESS_KEY` | Same passcode as Gym |
+| `GYM_SESSION_SECRET` | Same session secret as Gym |
+| `GITHUB_TOKEN` | Server-only token that can write this repo |
+| `GITHUB_REPO` | Defaults to `fabioriverac/The-Long-Run` |
+| `GITHUB_BRANCH` | Defaults to `master` |
+
+If `GITHUB_TOKEN` is missing, Save keeps the draft on the phone and says
+so in plain English.
 
 ## The fitness dashboard (`/running`)
 

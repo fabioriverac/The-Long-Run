@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import EditableText from "../edit/EditableText.jsx";
 import "./Footer.css";
 
 function Footer() {
@@ -7,13 +9,13 @@ function Footer() {
     <footer className="footer">
       <div className="container footer__inner">
         <div>
-          <p className="footer__brand">The Long Run</p>
-          <p className="footer__tagline">
-            Miles, meals, and the habits in between.
-          </p>
+          <Link to="/" className="footer__brand">
+            <img src="/the-long-run-logo.svg" alt="The Long Run" />
+          </Link>
+          <EditableText path="site.tagline" as="p" className="footer__tagline" />
         </div>
         <p className="footer__meta">
-          © {year} The Long Run. Built one honest week at a time.
+          © {year} The Long Run. <EditableText path="site.footerNote" />
         </p>
       </div>
     </footer>

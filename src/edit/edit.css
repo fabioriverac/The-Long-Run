@@ -1,0 +1,152 @@
+.edit-target {
+  position: relative;
+  display: inline;
+  outline: 1px dashed rgba(79, 163, 224, 0.9);
+  outline-offset: 3px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+h1.edit-target,
+h2.edit-target,
+h3.edit-target,
+p.edit-target,
+.hero__title.edit-target,
+.hero__subtitle.edit-target,
+.page-header__lede.edit-target {
+  display: block;
+}
+
+.edit-target__hint {
+  display: inline-block;
+  margin-left: 0.45rem;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-sky);
+  vertical-align: middle;
+}
+
+.edit-field {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0 0 0.4rem;
+  padding: 0.7rem 0.75rem;
+  border: 2px solid var(--color-sky);
+  border-radius: 8px;
+  background: var(--color-white);
+  color: var(--color-granite);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.hero__title.edit-field,
+.hero__subtitle.edit-field,
+.page-header h1.edit-field,
+.hero__copy .edit-field {
+  width: 100%;
+  max-width: none;
+}
+
+.edit-signin__form {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 24rem;
+  margin-top: var(--space-md);
+}
+
+.edit-signin__label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.edit-signin__label input {
+  min-height: 2.9rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.edit-signin__error {
+  color: #9b2c2c;
+  margin: 0;
+}
+
+.edit-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem calc(0.7rem + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -8px 24px rgba(17, 17, 17, 0.06);
+}
+
+.edit-bar__hint,
+.edit-bar__count,
+.edit-bar__status {
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.edit-bar__pages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.edit-bar__page {
+  min-height: 2.3rem;
+  padding: 0.4rem 0.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.edit-bar__page--active {
+  background: var(--color-glacier);
+  border-color: var(--color-sky);
+}
+
+.edit-bar__status {
+  color: var(--color-muted);
+}
+
+.edit-bar__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.edit-bar__actions .btn-primary {
+  grid-column: 1 / -1;
+}
+
+body.is-editing .site {
+  padding-bottom: 13.5rem;
+}
+
+body.is-editing main .btn,
+body.is-editing main .link-more,
+body.is-editing .footer a {
+  pointer-events: none;
+}
+
+body.is-editing .edit-bar .btn,
+body.is-editing .edit-bar a {
+  pointer-events: auto;
+}
